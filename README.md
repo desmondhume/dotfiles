@@ -6,6 +6,7 @@ My personal configuration files.
 
 - `helix/` — [Helix](https://helix-editor.com) editor config (`config.toml`, `languages.toml`, `themes/`)
 - `vim/` — Vim config (`.vimrc`)
+- `fish/` — fish shell config (`config.fish`, `conf.d/mono.fish` monochrome theme)
 
 ## Install
 
