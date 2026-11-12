@@ -5,6 +5,7 @@ My personal configuration files.
 ## Contents
 
 - `helix/` — [Helix](https://helix-editor.com) editor config (`config.toml`, `languages.toml`, `themes/`)
+- `.vimrc` — Vim config (not linked by `install.sh` yet)
 
 ## Install
 
