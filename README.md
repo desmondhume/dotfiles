@@ -5,15 +5,18 @@ My personal configuration files.
 ## Contents
 
 - `helix/` — [Helix](https://helix-editor.com) editor config (`config.toml`, `languages.toml`, `themes/`)
-- `.vimrc` — Vim config (not linked by `install.sh` yet)
+- `vim/` — Vim config (`.vimrc`)
 
 ## Install
 
 ```bash
 git clone https://github.com/desmondhume/dotfiles.git ~/Dev/dotfiles
-~/Dev/dotfiles/install.sh
+~/Dev/dotfiles/install.sh              # every tool
+~/Dev/dotfiles/install.sh helix        # just the named ones
 ```
 
-`install.sh` symlinks each file into place (e.g. `~/.config/helix/config.toml`), backing up anything already there with a `.bak` suffix.
+Each tool folder has its own `install.sh` that symlinks its files into place, backing up anything already there with a `.bak` suffix. The root `install.sh` runs them. Shared helpers live in `lib.sh`.
+
+To add a tool, create `<tool>/` with its files and an `install.sh` that sources `../lib.sh` and calls `link <source> <destination>`.
 
 Helix's `runtime/` directory (fetched grammars) is not tracked — rebuild it with `hx --grammar fetch && hx --grammar build`.

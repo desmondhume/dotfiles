@@ -1,24 +1,26 @@
 #!/usr/bin/env bash
-# Symlink dotfiles from this repo into their expected locations.
-# Existing files are backed up with a .bak suffix before linking.
+# Run each tool's install script.
+#   ./install.sh              # every folder that has an install.sh
+#   ./install.sh helix vim    # only the named folders
 set -euo pipefail
 
 DOTFILES="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
-link() {
-  local src="$1" dest="$2"
-  mkdir -p "$(dirname "$dest")"
-  if [ -L "$dest" ]; then
-    rm "$dest"
-  elif [ -e "$dest" ]; then
-    echo "Backing up $dest -> $dest.bak"
-    mv "$dest" "$dest.bak"
-  fi
-  ln -s "$src" "$dest"
-  echo "Linked $dest -> $src"
-}
+if [ $# -gt 0 ]; then
+  tools=("$@")
+else
+  tools=()
+  for script in "$DOTFILES"/*/install.sh; do
+    tools+=("$(basename "$(dirname "$script")")")
+  done
+fi
 
-# Helix
-for f in config.toml languages.toml themes; do
-  link "$DOTFILES/helix/$f" "$HOME/.config/helix/$f"
+for tool in "${tools[@]}"; do
+  script="$DOTFILES/$tool/install.sh"
+  if [ ! -f "$script" ]; then
+    echo "No install script for '$tool'" >&2
+    exit 1
+  fi
+  echo "==> $tool"
+  bash "$script"
 done
