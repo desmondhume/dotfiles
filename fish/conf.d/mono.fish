@@ -14,7 +14,7 @@ if status is-interactive
     set -g fish_color_end normal
     set -g fish_color_valid_path normal
     set -g fish_color_comment normal --italics
-    set -g fish_color_error normal --underline
+    set -g fish_color_error normal --underline=curly
     set -g fish_color_autosuggestion normal --dim
     set -g fish_color_cancel normal --reverse
 
